@@ -1,1 +1,24 @@
 /* You can add global styles to this file, and also import other style files */
+@use "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+body {
+  height: 100vh;
+  width: 100vw;
+
+  .logo {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-image: url("../public/images/triton_logo.png");
+  }
+
+  .btn-primary {
+    background-color: #2386cd;
+    color: white;
+  }
+
+  .text-primary {
+    color: #2386cd;
+  }
+}

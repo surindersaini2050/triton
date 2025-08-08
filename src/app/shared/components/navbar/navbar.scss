@@ -1,0 +1,29 @@
+.menubar {
+  height: 90px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px;
+  background: linear-gradient(to right, #2386cd, #9cd552);
+  color: white;
+  width: 100%;
+}
+
+.nav-item {
+  list-style: none;
+  color: white;
+
+  &:has(a.active-link) {
+    border-radius: 50px;
+    background-color: white;
+    color: #2386cd;
+    text-wrap-mode: nowrap;
+    width: 170px;
+    height: 46px;
+  }
+
+  a.active-link span {
+    display: flex !important;
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,12 @@
+<div class="menubar w-100">
+    <ul class="nav-menu d-flex justify-content-between align-items-center my-auto w-100 p-2 mx-0">
+        @for (item of navItems; track item.label) {
+        <li class="nav-item d-flex align-items-center justify-content-center">
+            <a class="nav-link mx-1 d-flex justify-content-center align-items-center text-nowrap" [routerLink]="item.route" [routerLinkActive]="['active-link']">
+                <i class="bi {{item.icon}} fs-3 fw-bold"></i>
+                <span class="d-none text-primary ms-2">{{ item.label }} </span>
+            </a>
+        </li>
+        }
+    </ul>
+</div>
