@@ -20,7 +20,8 @@ export class Login {
 
   onSubmit() {
     if (this.email && this.password) {
-      this.router.navigateByUrl('/auth/dashboard')
+      localStorage.setItem('login', 'true');
+      this.router.navigateByUrl('/auth/dashboard');
     }
   }
 
