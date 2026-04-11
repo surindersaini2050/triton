@@ -1,1 +1,48 @@
-<p>team-shift works!</p>
+<div class="container py-3">
+  <!-- Header -->
+  <div class="d-flex align-items-center mb-3">
+    <i class="bi bi-arrow-left fs-4 me-2" style="cursor:pointer" (click)="goBack()"></i>
+    <h5 class="mb-0">Shift Schedule</h5>
+  </div>
+
+  <!-- Staff Info -->
+  <div class="staff-card d-flex align-items-center p-3 rounded-3 mb-4 shadow-sm">
+    <img src="/images/profile_img.jpg" alt="Profile" class="rounded-circle me-3" width="55" height="55" />
+    <div>
+      <div class="fw-bold fs-6">{{ staffName }}</div>
+      <small class="text-muted">ID: {{ staffId }}</small>
+    </div>
+    <div class="ms-auto badge-month px-3 py-2 rounded-pill">{{ currentMonth }}</div>
+  </div>
+
+  <!-- Legend -->
+  <div class="d-flex gap-2 flex-wrap mb-3">
+    @for (s of shiftTypes; track s.label) {
+      <span class="badge rounded-pill px-3 py-2" [ngStyle]="{'background-color': s.color, 'color': s.label === 'Night' ? 'white' : '#333'}">
+        {{ s.label }}
+      </span>
+    }
+  </div>
+
+  <!-- Shift Days -->
+  <div class="shift-list">
+    @for (day of days; track day.date) {
+      <div class="shift-row d-flex align-items-center justify-content-between p-3 rounded-3 mb-2 shadow-sm"
+           [ngStyle]="{'border-left': '4px solid ' + day.shiftColor}"
+           (click)="openShiftForm(day)" style="cursor:pointer; background:#fff;">
+        <div class="d-flex align-items-center gap-3">
+          <div class="date-badge d-flex flex-column align-items-center justify-content-center rounded-circle"
+               [ngStyle]="{'background-color': day.shiftColor, 'color': day.shift === 'Night' ? 'white' : '#333'}">
+            <span class="fw-bold" style="font-size:14px;">{{ day.date }}</span>
+            <span style="font-size:10px;">{{ day.day }}</span>
+          </div>
+          <div>
+            <div class="fw-semibold">{{ day.shift }}</div>
+            <small class="text-muted">Tap to edit</small>
+          </div>
+        </div>
+        <i class="bi bi-chevron-right text-muted"></i>
+      </div>
+    }
+  </div>
+</div>

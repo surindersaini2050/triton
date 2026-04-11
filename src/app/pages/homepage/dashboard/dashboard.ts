@@ -10,17 +10,21 @@ import { Router } from '@angular/router';
 })
 export class Dashboard {
   dashboardCards = [
-    { id: 'plan', icon: 'bi-lightbulb-fill', label: 'Plan', description: 'Off Duties Shift Planning Ward Close', bgColor: '#EDE8F6' },
-    { id: 'approval', icon: 'bi-hand-thumbs-up-fill', label: 'Approval', description: 'Dashboard Approval Duty Approval', bgColor: '#E1EAF6' },
-    { id: 'reports', icon: 'bi-file-earmark-text-fill text-danger', label: 'Reports', description: 'Detailed Reports', bgColor: '#F6E8E8' },
-    { id: 'unit', icon: 'bi-gear-fill text-success', label: 'Unit Structure', description: 'Planning History Request Change delegate', bgColor: '#E1F0EB' },
-    { id: 'actual', icon: 'bi-pencil-square text-warning', label: 'Actual', description: 'Surveillance Off Duty Changes', bgColor: '#F3F1E4' },
-  ]
+    { id: 'plan', icon: 'bi-lightbulb-fill', label: 'Plan', description: 'Off Duties Shift Planning Ward Close', bgColor: '#EDE8F6', route: '/auth/team' },
+    { id: 'approval', icon: 'bi-hand-thumbs-up-fill', label: 'Approval', description: 'Dashboard Approval Duty Approval', bgColor: '#E1EAF6', route: null },
+    { id: 'reports', icon: 'bi-file-earmark-text-fill', label: 'Reports', description: 'Detailed Reports', bgColor: '#F6E8E8', route: null },
+    { id: 'unit', icon: 'bi-gear-fill', label: 'Unit Structure', description: 'Planning History Request Change delegate', bgColor: '#E1F0EB', route: null },
+    { id: 'actual', icon: 'bi-pencil-square', label: 'Actual', description: 'Surveillance Off Duty Changes', bgColor: '#F3F1E4', route: null },
+  ];
 
-  constructor( private router: Router) {}
+  constructor(private router: Router) {}
+
+  navigateTo(route: string | null) {
+    if (route) this.router.navigate([route]);
+  }
 
   logout() {
     localStorage.clear();
-    this.router.navigate(['/login'])
+    this.router.navigate(['/login']);
   }
 }

@@ -1,0 +1,23 @@
+.staff-card {
+  background: linear-gradient(to right, #f0f7ff, #f5ffe8);
+  border: 1px solid #e0eaf5;
+}
+
+.badge-month {
+  background: linear-gradient(to right, #2386cd, #9cd552);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.date-badge {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+
+.shift-row:hover {
+  box-shadow: 0 4px 12px rgba(35, 134, 205, 0.15) !important;
+  transform: translateX(2px);
+  transition: all 0.2s ease;
+}

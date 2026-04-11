@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-team',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './team.html',
   styleUrl: './team.scss'
 })
@@ -16,4 +18,23 @@ export class Team {
     { name: 'Chris Davis', role: 'ENA', id: '130238' }
   ];
 
+  constructor(private router: Router) {}
+
+  openShift(staffId: string) {
+    this.router.navigate(['/auth/team/shift', staffId]);
+  }
+
+  goBack() {
+    this.router.navigate(['/auth/dashboard']);
+  }
+
+  exportExcel() {
+    // Placeholder for Excel export
+    alert('Export to Excel coming soon!');
+  }
+
+  openFilters() {
+    // Placeholder for filters
+    alert('Filters coming soon!');
+  }
 }

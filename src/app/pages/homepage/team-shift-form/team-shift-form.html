@@ -1,1 +1,60 @@
-<p>team-shift-form works!</p>
+<div class="container py-3">
+  <!-- Header -->
+  <div class="d-flex align-items-center mb-4">
+    <i class="bi bi-arrow-left fs-4 me-2" style="cursor:pointer" (click)="goBack()"></i>
+    <h5 class="mb-0">Assign Shift</h5>
+  </div>
+
+  <!-- Staff + Date Info -->
+  <div class="info-card d-flex align-items-center p-3 rounded-3 mb-4 shadow-sm">
+    <img src="/images/profile_img.jpg" alt="Profile" class="rounded-circle me-3" width="50" height="50" />
+    <div>
+      <div class="fw-bold">{{ staffName }}</div>
+      <small class="text-muted">ID: {{ staffId }}</small>
+    </div>
+    @if (date) {
+      <div class="ms-auto date-pill px-3 py-2 rounded-pill">Day {{ date }}</div>
+    }
+  </div>
+
+  <!-- Shift Selection -->
+  <div class="mb-4">
+    <label class="form-label fw-semibold mb-3">Select Shift Type</label>
+    <div class="row g-3">
+      @for (option of shiftOptions; track option.value) {
+        <div class="col-6">
+          <div class="shift-option p-3 rounded-3 text-center"
+               [class.selected]="selectedShift === option.value"
+               [ngStyle]="{'background-color': option.color}"
+               (click)="selectShift(option.value)"
+               style="cursor:pointer;">
+            <i class="bi {{ option.icon }} fs-3 d-block mb-1"
+               [ngStyle]="{'color': option.value === 'Night' ? 'white' : '#2386cd'}"></i>
+            <span class="fw-semibold" [ngStyle]="{'color': option.value === 'Night' ? 'white' : '#333'}">
+              {{ option.label }}
+            </span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Note -->
+  <div class="mb-4">
+    <label class="form-label fw-semibold">Note (optional)</label>
+    <textarea class="form-control rounded-3" rows="3" placeholder="Add a note..." [(ngModel)]="note"></textarea>
+  </div>
+
+  <!-- Save Button -->
+  @if (saved) {
+    <div class="alert alert-success rounded-pill text-center py-3">
+      <i class="bi bi-check-circle me-2"></i> Shift saved successfully!
+    </div>
+  } @else {
+    <button class="btn btn-primary w-100 rounded-pill py-3"
+            [disabled]="!selectedShift"
+            (click)="onSave()">
+      Save Shift
+    </button>
+  }
+</div>

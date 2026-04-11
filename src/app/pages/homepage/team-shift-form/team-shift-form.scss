@@ -1,0 +1,35 @@
+.info-card {
+  background: linear-gradient(to right, #f0f7ff, #f5ffe8);
+  border: 1px solid #e0eaf5;
+}
+
+.date-pill {
+  background: linear-gradient(to right, #2386cd, #9cd552);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.shift-option {
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(35, 134, 205, 0.2);
+  }
+
+  &.selected {
+    border-color: #2386cd;
+    box-shadow: 0 4px 16px rgba(35, 134, 205, 0.3);
+    transform: translateY(-2px);
+  }
+}
+
+textarea.form-control {
+  border-color: #e0eaf5;
+  &:focus {
+    border-color: #2386cd;
+    box-shadow: 0 0 0 0.2rem rgba(35, 134, 205, 0.15);
+  }
+}

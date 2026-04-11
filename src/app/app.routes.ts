@@ -12,8 +12,10 @@ export const routes: Routes = [
             { path: '', redirectTo: 'dashboard', pathMatch: "full" },
             { path: 'dashboard', component: Dashboard },
             { path: 'team', loadComponent: () => import('./pages/homepage/team/team').then(c => c.Team) },
+            { path: 'team/shift/:staffId', loadComponent: () => import('./pages/homepage/team-shift/team-shift').then(c => c.TeamShift) },
+            { path: 'team/shift-form/:staffId', loadComponent: () => import('./pages/homepage/team-shift-form/team-shift-form').then(c => c.TeamShiftForm) },
         ],
         canActivate: [ loginAuthGuard]
     },
-    { path: '**', redirectTo: 'home' },
+    { path: '**', redirectTo: 'login' },
 ];
